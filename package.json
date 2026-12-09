@@ -1,0 +1,65 @@
+{
+  "name": "doux-assistant",
+  "version": "1.0.0",
+  "description": "抖X助手 — 解析 X(Twitter) 与抖音的视频、图集、实况并保存到本地",
+  "homepage": "https://github.com/gzdx0615-cmd/doux#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/gzdx0615-cmd/doux.git" },
+  "bugs": { "url": "https://github.com/gzdx0615-cmd/doux/issues" },
+  "license": "MIT",
+  "author": "gzdx0615-cmd (https://github.com/gzdx0615-cmd)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/parser.test.js",
+    "dist:mac": "electron-builder --mac --universal",
+    "dist:win": "electron-builder --win --x64",
+    "dist:all": "electron-builder --mac --universal --win --x64"
+  },
+  "build": {
+    "appId": "com.doux.assistant",
+    "productName": "抖X助手",
+    "copyright": "Copyright © 2026 gzdx0615-cmd",
+    "artifactName": "DouX-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["universal"] }
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.icns",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "抖X助手",
+      "contents": [
+        { "x": 130, "y": 220 },
+        { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      ]
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "language": "2052"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  }
+}

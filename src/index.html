@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>抖X助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ============ 顶部导航栏（浮动功能层 · 玻璃材质） ============ -->
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-leading">
+        <div class="app-mark" aria-hidden="true">
+          <!-- 与应用图标同一套符号：X 主形 + 右下收成音符头 -->
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5.9 5.5 14.1 13.7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18.1 5.5 9.4 14.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="16.4" cy="15.9" rx="3.6" ry="2.5" transform="rotate(-26 16.4 15.9)" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="app-title">抖X助手</span>
+      </div>
+
+      <!-- 分段控件：切换视图 -->
+      <nav class="segmented" role="tablist" aria-label="视图切换">
+        <button class="seg" role="tab" id="tabWorkspace" aria-selected="true" aria-controls="viewWorkspace" data-view="workspace">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9h17M9 9v11" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>工作台</span>
+        </button>
+        <button class="seg" role="tab" id="tabGallery" aria-selected="false" aria-controls="viewGallery" data-view="gallery">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>图库</span>
+        </button>
+        <button class="seg" role="tab" id="tabAbout" aria-selected="false" aria-controls="viewAbout" data-view="about">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5m0-8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>关于</span>
+        </button>
+      </nav>
+
+      <div class="titlebar-trailing">
+        <!-- 外观切换：分段控件（浅 / 跟随系统 / 深） -->
+        <div class="appearance-switch" role="group" aria-label="外观模式">
+          <button class="appearance-btn" data-theme-choice="light" title="浅色" aria-label="浅色外观" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.4v2m0 15.2v2M2.4 12h2m15.2 0h2M5.2 5.2 6.6 6.6m10.8 10.8 1.4 1.4M18.8 5.2 17.4 6.6M6.6 17.4l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <button class="appearance-btn" data-theme-choice="system" title="跟随系统" aria-label="跟随系统外观" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M9 20h6m-3-3.5V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <button class="appearance-btn" data-theme-choice="dark" title="深色" aria-label="深色外观" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.2 8.2 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <button class="toolbar-icon" id="settingsBtn" title="设置" aria-label="打开设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsSurface">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.6 1.6 0 0 0 15 19.4a1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.13A1.6 1.6 0 0 0 9.06 19.4a1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.13A1.6 1.6 0 0 0 4.6 9.06a1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 9 4.6a1.6 1.6 0 0 0 .97-1.47V3a2 2 0 1 1 4 0v.13A1.6 1.6 0 0 0 14.94 4.6a1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.6 1.6 0 0 0 19.4 9v.03a1.6 1.6 0 0 0 1.47.94H21a2 2 0 1 1 0 4h-.13a1.6 1.6 0 0 0-1.47.97Z" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ 内容滚动区 ============ -->
+    <main class="scroll-area">
+
+      <!-- ---------- 视图 1：工作台 ---------- -->
+      <section class="view" id="viewWorkspace" role="tabpanel" aria-labelledby="tabWorkspace">
+
+        <!-- HERO 主视觉 -->
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 class="hero-title">把喜欢的画面<br>留在本地。</h1>
+            <p class="hero-subtitle">粘贴 X 或抖音的分享文案，解析视频、图集与实况，一键保存到你的文件夹。整个过程只在这台设备上完成。</p>
+          </div>
+
+          <!-- Hero 视觉：解析过程的实时状态（数据全部来自真实解析事件） -->
+          <div class="hero-visual" id="heroVisual" data-mode="idle">
+            <div class="visual-glow"></div>
+
+            <!-- 空闲态：叠放卡片 -->
+            <div class="stack-card stack-back">
+              <div class="stack-thumb thumb-a"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></svg></div>
+            </div>
+            <div class="stack-card stack-mid">
+              <div class="stack-thumb thumb-b"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10.5" r="1.4" fill="currentColor"/><path d="M5 17l4.5-4.5 3 3 3-3L19 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+            <div class="stack-card stack-front">
+              <div class="stack-thumb thumb-c">
+                <div class="mini-tag">抖音</div>
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 6 6.6v6.2l6 3.4 6-3.4V6.6l-6-3.4Z" stroke="currentColor" stroke-width="1.4"/><path d="m6 6.6 6 3.5 6-3.5M12 10.1v6.1" stroke="currentColor" stroke-width="1.4"/></svg>
+              </div>
+              <div class="stack-meta"><span class="stack-dot"></span><span>等待粘贴链接</span></div>
+            </div>
+
+            <!-- 实时态：解析 / 保存进度，逐条显示真实阶段 -->
+            <div class="live-panel" id="livePanel" role="status" aria-live="polite" aria-label="解析进度">
+              <div class="lp-head">
+                <span class="lp-pulse" aria-hidden="true"></span>
+                <span class="lp-title" id="lpTitle">解析中</span>
+                <span class="lp-time" id="lpTime">0.0s</span>
+              </div>
+              <div class="lp-rows" id="lpRows"></div>
+              <div class="lp-foot">
+                <span class="lp-track" aria-hidden="true"><span class="lp-fill" id="lpFill"></span></span>
+                <span class="lp-count" id="lpCount">0 / 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 输入卡片 -->
+        <section class="compose-card" aria-label="输入分享内容">
+          <div class="compose-head">
+            <div class="compose-heading">
+              <span class="step-badge">1</span>
+              <div>
+                <h2>粘贴分享内容</h2>
+                <p>支持 X · twitter.com · 抖音 的分享文案或链接，可一次粘贴多条</p>
+              </div>
+            </div>
+            <button class="btn-text" id="clearInputBtn" title="清空输入">清空</button>
+          </div>
+          <div class="input-wrap">
+            <textarea id="inputText" placeholder="把分享文案粘贴到这里，例如：复制此链接，打开抖音 APP…" spellcheck="false" aria-label="分享文案输入框"></textarea>
+            <div class="input-foot">
+              <div class="link-chips" id="linkChips" aria-live="polite">
+                <span class="chip-hint">等待输入链接…</span>
+              </div>
+              <button class="btn btn-primary btn-parse" id="parseBtn">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.9"/></svg>
+                <span>识别并解析</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 结果区 -->
+        <section class="results-section" aria-label="解析结果">
+          <div class="section-head">
+            <div class="section-heading">
+              <span class="step-badge">2</span>
+              <h2>解析结果</h2>
+            </div>
+            <span class="result-summary" id="resultSummary">尚未解析</span>
+          </div>
+          <div class="results" id="results" aria-live="polite">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="10.5" cy="6.5" r=".9" fill="currentColor"/></svg>
+              </div>
+              <h3>还没有内容</h3>
+              <p>在上方粘贴链接开始解析，媒体会显示在这里</p>
+            </div>
+            <div id="resultList" class="result-list"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ---------- 视图 2：图库 ---------- -->
+      <section class="view" id="viewGallery" role="tabpanel" aria-labelledby="tabGallery" hidden>
+        <div class="page-head">
+          <h1 class="page-title">图库</h1>
+          <p class="page-subtitle">本次会话中解析出的所有媒体，集中预览与选择。</p>
+        </div>
+        <div class="gallery-toolbar">
+          <div class="segmented segmented-small" role="group" aria-label="媒体筛选">
+            <button class="seg active" data-filter="all" aria-pressed="true">全部</button>
+            <button class="seg" data-filter="image" aria-pressed="false">图片</button>
+            <button class="seg" data-filter="video" aria-pressed="false">视频</button>
+          </div>
+          <div class="gallery-tools">
+            <span class="gallery-selcount" id="gallerySelCount">已选 0 项</span>
+            <button class="btn-text" id="gallerySelectAllBtn">全选</button>
+            <button class="btn-text is-destructive" id="galleryClearBtn">清空图库</button>
+          </div>
+        </div>
+        <div class="gallery" id="galleryGrid">
+          <div class="empty-state gallery-empty" id="galleryEmpty">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <h3>图库是空的</h3>
+            <p>解析出的媒体会自动汇集到这里</p>
+            <button class="btn btn-secondary" id="goParseBtn">前往工作台</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 视图 3：关于 ---------- -->
+      <section class="view" id="viewAbout" role="tabpanel" aria-labelledby="tabAbout" hidden>
+        <div class="page-head">
+          <h1 class="page-title">关于抖X助手</h1>
+          <p class="page-subtitle">跨平台桌面工具，为桌面场景重新设计了交互与排版。</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-card-icon accent"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v10m0 0 3.6-3.6M12 13.5 8.4 9.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+            <h3>本地处理</h3>
+            <p>链接解析与媒体下载都在这台设备上完成，不经过任何自建服务器。原始分享内容不会离开你的电脑。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon indigo"><svg viewBox="0 0 24 24" fill="none"><path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3Z" stroke="currentColor" stroke-width="1.7"/><path d="M16 3v5h4M8 13h8m-8 4h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <h3>接口可自定义</h3>
+            <p>解析依赖 fxtwitter 与第三方抖音接口。接口失效时，可在设置里填入新地址，无需改动程序。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon teal"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M9 12h6m-3-3v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+            <h3>跨平台</h3>
+            <p>macOS 通用二进制同时支持 Intel 与 Apple 芯片；Windows 10/11 64 位同样可用。一份界面，两处原生体验。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon orange"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6.5v5c0 5 3.4 8.3 8 9.5 4.6-1.2 8-4.5 8-9.5v-5L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>遵循 HIG 规范</h3>
+            <p>界面按 Apple HIG 设计：语义色、系统字体层级、分段控件、模态面板、键盘可达与减弱动效支持。</p>
+          </div>
+        </div>
+
+        <!-- 作者 -->
+        <section class="about-section" aria-labelledby="aboutAuthorTitle">
+          <h2 class="about-section-title" id="aboutAuthorTitle">作者</h2>
+          <div class="author-card">
+            <div class="author-mark" aria-hidden="true">G</div>
+            <div class="author-body">
+              <div class="author-name">gzdx0615-cmd</div>
+              <p class="author-bio">独立开发者。习惯把日常里重复的小事做成顺手的工具，这个应用就是其中之一。</p>
+              <div class="author-links">
+                <button class="link-btn" type="button" data-external="https://github.com/gzdx0615-cmd/doux">GitHub 主页</button>
+                <span class="link-sep" aria-hidden="true">·</span>
+                <button class="link-btn" type="button" data-external="https://github.com/gzdx0615-cmd/doux/issues">问题反馈</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 开源组件 -->
+        <section class="about-section" aria-labelledby="aboutOssTitle">
+          <h2 class="about-section-title" id="aboutOssTitle">开源组件</h2>
+          <div class="oss-wrap">
+            <table class="oss-table">
+              <thead>
+                <tr><th scope="col">组件</th><th scope="col">版本</th><th scope="col">许可</th><th scope="col">用途</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Electron</td><td>45.6.1</td><td>MIT</td><td>桌面运行时</td></tr>
+                <tr><td>Chromium</td><td>随 Electron</td><td>BSD-3-Clause</td><td>界面渲染</td></tr>
+                <tr><td>Node.js</td><td>随 Electron</td><td>MIT</td><td>主进程与网络</td></tr>
+                <tr><td>electron-builder</td><td>26.18.0</td><td>MIT</td><td>打包分发</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="about-note">第三方服务：X 端使用 fxtwitter，抖音端使用公开的第三方解析接口，均与本项目无隶属关系，可用性由服务方负责。本应用代码以 MIT 许可发布，仅供个人学习与交流使用，请遵守各平台的服务条款。</p>
+        </section>
+
+        <div class="about-actions">
+          <button class="btn btn-secondary" id="shortcutBtn">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span>查看快捷键</span>
+          </button>
+          <button class="btn btn-secondary" id="guideBtn2">使用说明</button>
+        </div>
+        <p class="about-version">版本 1.0.0 · MIT License · 为每个细节而打磨</p>
+      </section>
+    </main>
+
+    <!-- ============ 底部工具栏（浮动功能层 · 玻璃材质） ============ -->
+    <footer class="bottombar">
+      <div class="save-area">
+        <svg class="save-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <div class="save-info">
+          <span class="save-label">保存位置</span>
+          <button class="save-path" id="dirBtn" title="点击更换保存目录"><span id="dirPath">—</span></button>
+        </div>
+      </div>
+      <div class="bottom-actions">
+        <span class="sel-count" id="selCount">已选 0 项</span>
+        <button class="btn btn-primary btn-download" id="downloadBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 4.2-4.2M12 16l-4.2-4.2M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="downloadBtnText">下载所选</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ 设置面板（Sheet · 模态） ============ -->
+  <div class="sheet-overlay" id="settingsOverlay" aria-hidden="true">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-describedby="settingsDesc">
+      <header class="sheet-head">
+        <div>
+          <h2 id="settingsTitle">接口设置</h2>
+          <p id="settingsDesc">默认使用内置接口。接口失效时，在此填入新地址即可。</p>
+        </div>
+        <button class="close-btn" id="closeSettings" aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="sheet-body">
+        <div class="settings-group">
+          <div class="settings-group-title">解析接口</div>
+          <div class="setting-row">
+            <label for="setXApi">X 解析接口</label>
+            <input type="text" id="setXApi" placeholder="https://api.fxtwitter.com/2/status/{id}">
+            <small>用 {id} 代表推文数字 ID</small>
+          </div>
+          <div class="setting-row">
+            <label for="setDyConfig">抖音配置文件地址</label>
+            <input type="text" id="setDyConfig" placeholder="留空则使用内置地址">
+            <small>留空即使用内置的远程配置；填了自己的地址则优先使用你的</small>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">高级覆盖 <span class="group-note">留空则使用配置文件中的值</span></div>
+          <div class="setting-row">
+            <label for="setDyParser">抖音解析接口</label>
+            <input type="text" id="setDyParser" placeholder="覆盖 parser_url">
+          </div>
+          <div class="setting-row">
+            <label for="setDyUa">User-Agent</label>
+            <input type="text" id="setDyUa" placeholder="覆盖 user_agent">
+          </div>
+          <div class="setting-row">
+            <label for="setDyKey">媒体字段路径</label>
+            <input type="text" id="setDyKey" placeholder="默认 data.media">
+          </div>
+          <div class="setting-row">
+            <label for="setTimeout">请求超时（毫秒）</label>
+            <input type="number" id="setTimeout" min="5000" step="1000" placeholder="30000">
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">偏好</div>
+          <div class="setting-toggle-row">
+            <div class="toggle-label"><span>自动全选媒体</span><small>解析完成后默认选中全部项目</small></div>
+            <button class="switch" role="switch" id="autoSelectSwitch" aria-checked="true" aria-label="自动全选媒体"><span class="switch-knob"></span></button>
+          </div>
+          <div class="setting-toggle-row">
+            <div class="toggle-label"><span>下载后打开文件夹</span><small>完成后在访达/资源管理器中显示</small></div>
+            <button class="switch" role="switch" id="openFolderSwitch" aria-checked="false" aria-label="下载后打开文件夹"><span class="switch-knob"></span></button>
+          </div>
+        </div>
+      </div>
+      <footer class="sheet-foot">
+        <button class="btn btn-secondary" id="resetSettings">恢复默认</button>
+        <div class="sheet-foot-right">
+          <button class="btn btn-secondary" id="cancelSettings">取消</button>
+          <button class="btn btn-primary" id="saveSettings">保存</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ============ 使用说明（Sheet） ============ -->
+  <div class="sheet-overlay" id="guideOverlay" aria-hidden="true">
+    <section class="sheet sheet-medium" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <header class="sheet-head">
+        <div><h2 id="guideTitle">使用说明</h2><p>三步把喜欢的画面留在本地</p></div>
+        <button class="close-btn" id="closeGuide" aria-label="关闭使用说明"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="sheet-body guide-body">
+        <div class="guide-step"><span class="guide-num">1</span><div><h3>粘贴分享文案</h3><p>复制 X 或抖音的分享链接，粘贴到工作台的输入框。多个链接可以一次粘贴。</p></div></div>
+        <div class="guide-step"><span class="guide-num">2</span><div><h3>解析并挑选</h3><p>点击「识别并解析」，视频、图集与实况会以卡片显示。点击卡片可切换选中状态。</p></div></div>
+        <div class="guide-step"><span class="guide-num">3</span><div><h3>保存到本地</h3><p>确认底部保存位置，点击「下载所选」。实况素材的图片与动态片段会分别保存。</p></div></div>
+        <div class="guide-tip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6.5v5c0 5 3.4 8.3 8 9.5 4.6-1.2 8-4.5 8-9.5v-5L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>所有内容仅在本机处理。第三方解析接口可能失效，可在设置中更换地址。</span></div>
+      </div>
+      <footer class="sheet-foot"><button class="btn btn-primary" id="guideDone">知道了</button></footer>
+    </section>
+  </div>
+
+  <!-- ============ 快捷键（Sheet） ============ -->
+  <div class="sheet-overlay" id="shortcutOverlay" aria-hidden="true">
+    <section class="sheet sheet-medium" role="dialog" aria-modal="true" aria-labelledby="shortcutTitle">
+      <header class="sheet-head">
+        <div><h2 id="shortcutTitle">键盘快捷键</h2><p>用键盘更快地完成操作</p></div>
+        <button class="close-btn" id="closeShortcut" aria-label="关闭快捷键"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="sheet-body">
+        <div class="shortcut-list">
+          <div class="shortcut-row"><span>开始解析</span><span class="keys"><kbd>⌘</kbd><kbd>↵</kbd></span></div>
+          <div class="shortcut-row"><span>打开设置</span><span class="keys"><kbd>⌘</kbd><kbd>,</kbd></span></div>
+          <div class="shortcut-row"><span>切换外观</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>T</kbd></span></div>
+          <div class="shortcut-row"><span>选择保存目录</span><span class="keys"><kbd>⌘</kbd><kbd>O</kbd></span></div>
+          <div class="shortcut-row"><span>关闭面板</span><span class="keys"><kbd>Esc</kbd></span></div>
+        </div>
+      </div>
+      <footer class="sheet-foot"><button class="btn btn-primary" id="shortcutDone">完成</button></footer>
+    </section>
+  </div>
+
+  <!-- ============ 清空确认（Alert · 模态对话框） ============ -->
+  <div class="alert-overlay" id="clearAlert" aria-hidden="true">
+    <div class="alert" role="alertdialog" aria-modal="true" aria-labelledby="clearAlertTitle" aria-describedby="clearAlertDesc">
+      <div class="alert-icon warning"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.5 2.8 20h18.4L12 4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4.5m0 3v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h3 id="clearAlertTitle">清空所有媒体？</h3>
+      <p id="clearAlertDesc">这会移除本次会话中已解析的全部内容，无法撤销。已保存到磁盘的文件不受影响。</p>
+      <div class="alert-actions">
+        <button class="btn btn-secondary" id="clearCancel">取消</button>
+        <button class="btn btn-danger" id="clearConfirm">清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右键上下文菜单（桌面约定） -->
+  <div class="context-menu" id="contextMenu" role="menu" aria-hidden="true" hidden>
+    <button class="ctx-item" role="menuitem" data-ctx="toggle" id="ctxToggle">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="ctxToggleLabel">选中此项</span>
+    </button>
+    <button class="ctx-item" role="menuitem" data-ctx="copy">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span>复制原始链接</span>
+    </button>
+    <div class="ctx-divider"></div>
+    <button class="ctx-item" role="menuitem" data-ctx="download">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 20h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>仅下载此项</span>
+    </button>
+  </div>
+
+  <!-- 提示条 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# 依赖
+node_modules/
+
+# 打包产物（安装包体积以 GB 计，不进版本库，发布走 Releases）
+dist/
+output/
+
+# 图标渲染的中间产物（可由 build/render-icon.js 重新生成）
+build/icon.iconset/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

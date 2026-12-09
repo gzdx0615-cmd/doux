@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>抖X助手</title>
+  <desc>
+    macOS 应用图标规格：1024 画布，四边各留 100px 透明边距（内容 824×824），
+    连续圆角半径 185。macOS 不会自动给图标裁圆角，圆角必须画在图形里。
+    主体是 X 主形，右下那一笔收成一个独立的音符头，呼应抖音。
+  </desc>
+  <defs>
+    <linearGradient id="bg" x1="0.12" y1="0" x2="0.88" y2="1">
+      <stop offset="0" stop-color="#7CC0FF"/>
+      <stop offset="0.44" stop-color="#0A6FE6"/>
+      <stop offset="1" stop-color="#0B2C7C"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0.5" y1="0" x2="0.5" y2="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glyph" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#EDF4FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 底板：824×824 + 连续圆角 185 -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#gloss)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5"
+        fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+
+  <!-- 符号：X 主形。整体略微上移左移，让符头把视觉重心压回画布中心 -->
+  <g transform="translate(-16 -34)">
+    <g stroke="url(#glyph)" stroke-width="82" stroke-linecap="round" fill="none">
+      <path d="M348 348 L664 664"/>
+      <path d="M676 348 L360 664"/>
+    </g>
+    <!-- 音符头：明显大于笔画、与杆有实质重叠，才不会被读成「笔画上的疙瘩」或「旁边漂着的蛋」 -->
+    <ellipse cx="724" cy="724" rx="118" ry="84"
+             transform="rotate(-26 724 724)" fill="url(#glyph)"/>
+  </g>
+</svg>
